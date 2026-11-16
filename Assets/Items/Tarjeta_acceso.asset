@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36c02ec11880f1d4da5d399d66231e08, type: 3}
+  m_Name: Tarjeta_acceso
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  id: acceso
+  itemName: Tarjeta de acceso
+  icon: {fileID: -8954825383919490130, guid: 34a87a2f9fe3ad54ca5a95bb03af2eaa, type: 3}
+  description: Te permite acceder a la puerta A-11.
+  isStackable: 0
+  maxStack: 1
+  isConsumable: 0

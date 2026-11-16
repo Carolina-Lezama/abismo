@@ -1,0 +1,441 @@
+fileFormatVersion: 2
+guid: 5b283b1250abb244ba1d3e25d2a24632
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4692399594028328719
+    second: ataque_Acorazado_0
+  - first:
+      213: -7319571619371023289
+    second: ataque_Acorazado_1
+  - first:
+      213: 6801006476171285511
+    second: ataque_Acorazado_2
+  - first:
+      213: 4974654623734301238
+    second: ataque_Acorazado_3
+  - first:
+      213: -7937185607846748436
+    second: ataque_Acorazado_4
+  - first:
+      213: -1459371250446892333
+    second: ataque_Acorazado_5
+  - first:
+      213: -4455629253991801096
+    second: ataque_Acorazado_6
+  - first:
+      213: 4066643118941347895
+    second: ataque_Acorazado_7
+  - first:
+      213: -7938660645484102725
+    second: ataque_Acorazado_8
+  - first:
+      213: 6876031197915740619
+    second: ataque_Acorazado_9
+  - first:
+      213: 567830776752343902
+    second: ataque_Acorazado_10
+  - first:
+      213: -3534225669643028068
+    second: ataque_Acorazado_11
+  - first:
+      213: -9035208728929882567
+    second: ataque_Acorazado_12
+  - first:
+      213: 6020868216764866720
+    second: ataque_Acorazado_13
+  - first:
+      213: -7244595352350849205
+    second: ataque_Acorazado_14
+  - first:
+      213: -5898796624001608235
+    second: ataque_Acorazado_15
+  - first:
+      213: -4872134542082029050
+    second: ataque_Acorazado_16
+  - first:
+      213: 3314033541139505678
+    second: ataque_Acorazado_17
+  - first:
+      213: -4542039637847714932
+    second: ataque_Acorazado_18
+  - first:
+      213: 4485172066674296322
+    second: ataque_Acorazado_19
+  - first:
+      213: -868780104249659985
+    second: ataque_Acorazado_20
+  - first:
+      213: 5438432692412485725
+    second: ataque_Acorazado_21
+  - first:
+      213: 2044639955952611821
+    second: ataque_Acorazado_22
+  - first:
+      213: -442386878927114279
+    second: ataque_Acorazado_23
+  - first:
+      213: 8070598185992448657
+    second: ataque_Acorazado_24
+  - first:
+      213: -1109489371102515738
+    second: ataque_Acorazado_25
+  - first:
+      213: -6547625704289849083
+    second: ataque_Acorazado_26
+  - first:
+      213: 129187115375314728
+    second: ataque_Acorazado_27
+  - first:
+      213: 8403167602909174003
+    second: ataque_Acorazado_28
+  - first:
+      213: 124183085937827556
+    second: ataque_Acorazado_29
+  - first:
+      213: -1602085715159775321
+    second: ataque_Acorazado_30
+  - first:
+      213: 5625751077525690282
+    second: ataque_Acorazado_31
+  - first:
+      213: 1942041120618141567
+    second: ataque_Acorazado_32
+  - first:
+      213: -6696737759950275692
+    second: ataque_Acorazado_33
+  - first:
+      213: 85737864982083047
+    second: ataque_Acorazado_34
+  - first:
+      213: -2157058759883568396
+    second: ataque_Acorazado_35
+  - first:
+      213: -7797737288784962156
+    second: ataque_Acorazado_36
+  - first:
+      213: -5348850826128369974
+    second: ataque_Acorazado_37
+  - first:
+      213: -5207384973880541638
+    second: ataque_Acorazado_38
+  - first:
+      213: 4479694343148357097
+    second: ataque_Acorazado_39
+  - first:
+      213: -1069805967684798994
+    second: ataque_Acorazado_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ataque_Acorazado_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 556
+        height: 493
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07ee32c190ce1140800000000000000
+      internalID: 4692399594028328719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_Acorazado_1
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 0
+        width: 556
+        height: 493
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7440c579468ab6a90800000000000000
+      internalID: -7319571619371023289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_Acorazado_2
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 0
+        width: 556
+        height: 493
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70412575b57026e50800000000000000
+      internalID: 6801006476171285511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_Acorazado_3
+      rect:
+        serializedVersion: 2
+        x: 1668
+        y: 0
+        width: 556
+        height: 493
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63200fff506890540800000000000000
+      internalID: 4974654623734301238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_Acorazado_4
+      rect:
+        serializedVersion: 2
+        x: 2224
+        y: 0
+        width: 556
+        height: 493
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee93ff1eb379d190800000000000000
+      internalID: -7937185607846748436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_Acorazado_5
+      rect:
+        serializedVersion: 2
+        x: 2780
+        y: 0
+        width: 556
+        height: 493
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d202bd64954fbbe0800000000000000
+      internalID: -1459371250446892333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_Acorazado_6
+      rect:
+        serializedVersion: 2
+        x: 3336
+        y: 0
+        width: 556
+        height: 493
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fedaf8eccc6a22c0800000000000000
+      internalID: -4455629253991801096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_Acorazado_7
+      rect:
+        serializedVersion: 2
+        x: 3892
+        y: 0
+        width: 556
+        height: 493
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73029c4ee5e9f6830800000000000000
+      internalID: 4066643118941347895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9f3b853c27d28584da04c97362af05be
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":556.0,"y":493.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ataque_Acorazado_0: 4692399594028328719
+      ataque_Acorazado_1: -7319571619371023289
+      ataque_Acorazado_2: 6801006476171285511
+      ataque_Acorazado_3: 4974654623734301238
+      ataque_Acorazado_4: -7937185607846748436
+      ataque_Acorazado_5: -1459371250446892333
+      ataque_Acorazado_6: -4455629253991801096
+      ataque_Acorazado_7: 4066643118941347895
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

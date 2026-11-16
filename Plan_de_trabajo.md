@@ -1,0 +1,3 @@
+nuevos errores o cambios: ya no existe la muerte por caida, al menos no aqui, entonces ya no puedo probar el spawn
+
+Fase 5: Interfaz de Supervivencia (HUD) (T03 & T04)Justificación: El jugador debe conocer sus límites de Salud y Batería sin que la pantalla se sature.Canvas UI: Crear un Canvas en modo "Screen Space - Overlay".Diseño (T03): Importar tus sprites de barras minimalistas. Usar componentes Image en Unity con el tipo de imagen ajustado a "Filled".Lógica (T04): Crear un script PlayerStats adherido a "personaje_0". Este script controlará los valores de Vida (restada por daño) y Energía (restada por el Dash). Usará eventos o referencias directas para modificar el fillAmount de las imágenes UI.

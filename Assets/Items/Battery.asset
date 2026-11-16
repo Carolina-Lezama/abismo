@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36c02ec11880f1d4da5d399d66231e08, type: 3}
+  m_Name: Battery
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  id: battery
+  itemName: "Bater\xEDa"
+  icon: {fileID: -8131423462172128821, guid: db5d848476b5fb84aab7faaf225f7ffd, type: 3}
+  description: Restaura la carga de la linterna.
+  isStackable: 1
+  maxStack: 5

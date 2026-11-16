@@ -1,0 +1,805 @@
+fileFormatVersion: 2
+guid: 9c78ad4d0dde19e41b99ce31b74375b9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2923659675201727209
+    second: ataque_zombie_0
+  - first:
+      213: -6633555349704424156
+    second: ataque_zombie_1
+  - first:
+      213: -3676325091560526948
+    second: ataque_zombie_2
+  - first:
+      213: 7076332881721257709
+    second: ataque_zombie_3
+  - first:
+      213: -2556401508869402827
+    second: ataque_zombie_4
+  - first:
+      213: 5672526015380913137
+    second: ataque_zombie_5
+  - first:
+      213: -8618674646221691488
+    second: ataque_zombie_6
+  - first:
+      213: -4541136184285832451
+    second: ataque_zombie_7
+  - first:
+      213: -3111450588762301920
+    second: ataque_zombie_8
+  - first:
+      213: 649568581275958319
+    second: ataque_zombie_9
+  - first:
+      213: -2790085621373709320
+    second: ataque_zombie_10
+  - first:
+      213: -7165103708445639051
+    second: ataque_zombie_11
+  - first:
+      213: 5947816014032950379
+    second: ataque_zombie_12
+  - first:
+      213: 5684836215682025640
+    second: ataque_zombie_13
+  - first:
+      213: -3522757411659911013
+    second: ataque_zombie_14
+  - first:
+      213: -4438580692198405259
+    second: ataque_zombie_15
+  - first:
+      213: 3868856073831309674
+    second: ataque_zombie_16
+  - first:
+      213: 2872906707135943594
+    second: ataque_zombie_17
+  - first:
+      213: -8439139003923821697
+    second: ataque_zombie_18
+  - first:
+      213: -8194170026350231881
+    second: ataque_zombie_19
+  - first:
+      213: 2311897876337927827
+    second: ataque_zombie_20
+  - first:
+      213: -988722227366687204
+    second: ataque_zombie_21
+  - first:
+      213: -8187999639292426638
+    second: ataque_zombie_22
+  - first:
+      213: -9173526890009583516
+    second: ataque_zombie_23
+  - first:
+      213: -522096938888026613
+    second: ataque_zombie_24
+  - first:
+      213: -7506404132619894190
+    second: ataque_zombie_25
+  - first:
+      213: 2260213131642946662
+    second: ataque_zombie_26
+  - first:
+      213: -3436841917795775614
+    second: ataque_zombie_27
+  - first:
+      213: -3903249391553112756
+    second: ataque_zombie_28
+  - first:
+      213: 1030494185655796849
+    second: ataque_zombie_29
+  - first:
+      213: 8439111181960702146
+    second: ataque_zombie_30
+  - first:
+      213: -8534076285466001493
+    second: ataque_zombie_31
+  - first:
+      213: -4835800288338262094
+    second: ataque_zombie_32
+  - first:
+      213: 560356819669587168
+    second: ataque_zombie_33
+  - first:
+      213: -3059807085288831678
+    second: ataque_zombie_34
+  - first:
+      213: -4235324606949761489
+    second: ataque_zombie_35
+  - first:
+      213: -2300932450185721955
+    second: ataque_zombie_36
+  - first:
+      213: 7342604750216725410
+    second: ataque_zombie_37
+  - first:
+      213: 3860182772440536671
+    second: ataque_zombie_38
+  - first:
+      213: 1876338426086711947
+    second: ataque_zombie_39
+  - first:
+      213: 9107527925063169280
+    second: ataque_zombie_40
+  - first:
+      213: -3463671690909459884
+    second: ataque_zombie_41
+  - first:
+      213: -8202686472986103131
+    second: ataque_zombie_42
+  - first:
+      213: -7334977774931335087
+    second: ataque_zombie_43
+  - first:
+      213: -3914017819152503488
+    second: ataque_zombie_44
+  - first:
+      213: 91651596282628834
+    second: ataque_zombie_45
+  - first:
+      213: 230551754470880747
+    second: ataque_zombie_46
+  - first:
+      213: -6530926975667979384
+    second: ataque_zombie_47
+  - first:
+      213: 2829306627683589081
+    second: ataque_zombie_48
+  - first:
+      213: -2686900757245087719
+    second: ataque_zombie_49
+  - first:
+      213: 1742664428530391348
+    second: ataque_zombie_50
+  - first:
+      213: 2931017330797671601
+    second: ataque_zombie_51
+  - first:
+      213: 329918552876778902
+    second: ataque_zombie_52
+  - first:
+      213: -264268214228044201
+    second: ataque_zombie_53
+  - first:
+      213: 2927862123170026756
+    second: ataque_zombie_54
+  - first:
+      213: 7187106784931197262
+    second: ataque_zombie_55
+  - first:
+      213: 731887117003515135
+    second: ataque_zombie_56
+  - first:
+      213: 5896544388666754205
+    second: ataque_zombie_57
+  - first:
+      213: -7459881555424942161
+    second: ataque_zombie_58
+  - first:
+      213: 5733028026805175402
+    second: ataque_zombie_59
+  - first:
+      213: -3911665378455934790
+    second: ataque_zombie_60
+  - first:
+      213: -170561006775936373
+    second: ataque_zombie_61
+  - first:
+      213: 9069902357817401438
+    second: ataque_zombie_62
+  - first:
+      213: 6085362247547257990
+    second: ataque_zombie_63
+  - first:
+      213: 411924459771556729
+    second: ataque_zombie_64
+  - first:
+      213: 1671078198103694037
+    second: ataque_zombie_65
+  - first:
+      213: -4772556361988601080
+    second: ataque_zombie_66
+  - first:
+      213: -7484790955684361255
+    second: ataque_zombie_67
+  - first:
+      213: 4637336291088008713
+    second: ataque_zombie_68
+  - first:
+      213: 8717793883232940326
+    second: ataque_zombie_69
+  - first:
+      213: -3194377647427242825
+    second: ataque_zombie_70
+  - first:
+      213: 3792468165969539685
+    second: ataque_zombie_71
+  - first:
+      213: -816272204957716737
+    second: ataque_zombie_72
+  - first:
+      213: -2044031991371719144
+    second: ataque_zombie_73
+  - first:
+      213: 8313527702294174783
+    second: ataque_zombie_74
+  - first:
+      213: 485895251654094864
+    second: ataque_zombie_75
+  - first:
+      213: -8874348693231140089
+    second: ataque_zombie_76
+  - first:
+      213: 7757661890536198016
+    second: ataque_zombie_77
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ataque_zombie_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea68800cfce29820800000000000000
+      internalID: 2923659675201727209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_10
+      rect:
+        serializedVersion: 2
+        x: 6950
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3581de8ef9749d0800000000000000
+      internalID: -2790085621373709320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_15
+      rect:
+        serializedVersion: 2
+        x: 10425
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b4b96806ef662c0800000000000000
+      internalID: -4438580692198405259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_17
+      rect:
+        serializedVersion: 2
+        x: 11815
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3dca7cd6d9ed720800000000000000
+      internalID: 2872906707135943594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_1
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d70d40a430d1f147911a36ab937610a
+      internalID: -6633555349704424156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_2
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03699621b90a68246b68240f2699c5e3
+      internalID: -3676325091560526948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_3
+      rect:
+        serializedVersion: 2
+        x: 2085
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5f5d81fac405e645b93bcfd0d7d9d29
+      internalID: 7076332881721257709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_4
+      rect:
+        serializedVersion: 2
+        x: 2780
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f3355f472828af49a99acdd712b85c4
+      internalID: -2556401508869402827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_5
+      rect:
+        serializedVersion: 2
+        x: 3475
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fbf9f6d2090ca1438a19079170faea6
+      internalID: 5672526015380913137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_6
+      rect:
+        serializedVersion: 2
+        x: 4170
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22d0b6f6c34220d469435f5a7a63df7e
+      internalID: -8618674646221691488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_7
+      rect:
+        serializedVersion: 2
+        x: 4865
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b67db982a3db26843a143c5b2a286fe5
+      internalID: -4541136184285832451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_8
+      rect:
+        serializedVersion: 2
+        x: 5560
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65eab6dd2b422544cb5528bdc0c89ec4
+      internalID: -3111450588762301920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_9
+      rect:
+        serializedVersion: 2
+        x: 6255
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43e566a05719d654f847053347596467
+      internalID: 649568581275958319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_11
+      rect:
+        serializedVersion: 2
+        x: 7645
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2750d5be1902bcc4a99ddc724887dd9d
+      internalID: -7165103708445639051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_12
+      rect:
+        serializedVersion: 2
+        x: 8340
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e30c561cd14def418e8b5d00c5f4ea8
+      internalID: 5947816014032950379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_13
+      rect:
+        serializedVersion: 2
+        x: 9035
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d1508a38efc2df4499845c73c54577c
+      internalID: 5684836215682025640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_14
+      rect:
+        serializedVersion: 2
+        x: 9730
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e1cb90e8078dd640963fc0ae04ec7ff
+      internalID: -3522757411659911013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_16
+      rect:
+        serializedVersion: 2
+        x: 11120
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e6ee28fb1f358740ab96db6172acc63
+      internalID: 3868856073831309674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataque_zombie_18
+      rect:
+        serializedVersion: 2
+        x: 12510
+        y: 0
+        width: 695
+        height: 450
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5be48c24b9e842746b35215f16840007
+      internalID: -8439139003923821697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 60e670489e2144346acd4e7b8af9454a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":19.0,"y":1.0},"gridSpriteSize":{"x":695.0,"y":450.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ataque_zombie_0: 2923659675201727209
+      ataque_zombie_1: -6633555349704424156
+      ataque_zombie_10: -2790085621373709320
+      ataque_zombie_11: -7165103708445639051
+      ataque_zombie_12: 5947816014032950379
+      ataque_zombie_13: 5684836215682025640
+      ataque_zombie_14: -3522757411659911013
+      ataque_zombie_15: -4438580692198405259
+      ataque_zombie_16: 3868856073831309674
+      ataque_zombie_17: 2872906707135943594
+      ataque_zombie_18: -8439139003923821697
+      ataque_zombie_2: -3676325091560526948
+      ataque_zombie_3: 7076332881721257709
+      ataque_zombie_4: -2556401508869402827
+      ataque_zombie_5: 5672526015380913137
+      ataque_zombie_6: -8618674646221691488
+      ataque_zombie_7: -4541136184285832451
+      ataque_zombie_8: -3111450588762301920
+      ataque_zombie_9: 649568581275958319
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

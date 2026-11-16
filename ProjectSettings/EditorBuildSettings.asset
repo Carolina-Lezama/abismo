@@ -6,7 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/Scenes/MainMenu.unity
+    guid: e2274e8a2db297542a9d6e613d028ce5
+  - enabled: 1
+    path: Assets/Scenes/CutsceneScene.unity
+    guid: eafbf427b8c699b4cbdbcf9c1e33b685
+  - enabled: 1
+    path: Assets/Scenes/Level_01_Sotano.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Level_02_Labs.unity
+    guid: 0b71861a919aa2243b9b37a6f3f97072
+  - enabled: 1
+    path: Assets/Scenes/Level_01_Sotano.unity
+    guid: 969fd10eb47809a4dbd265d7bc4f3787
   m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
