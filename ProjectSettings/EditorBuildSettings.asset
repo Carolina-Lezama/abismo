@@ -13,13 +13,19 @@ EditorBuildSettings:
     guid: eafbf427b8c699b4cbdbcf9c1e33b685
   - enabled: 1
     path: Assets/Scenes/Level_01_Sotano.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    guid: 969fd10eb47809a4dbd265d7bc4f3787
   - enabled: 1
     path: Assets/Scenes/Level_02_Labs.unity
     guid: 0b71861a919aa2243b9b37a6f3f97072
   - enabled: 1
-    path: Assets/Scenes/Level_01_Sotano.unity
-    guid: 969fd10eb47809a4dbd265d7bc4f3787
+    path: Assets/Scenes/Level_03_Nucleo.unity
+    guid: e109cf0ed98990945ac0d9e1ce9c6f44
+  - enabled: 1
+    path: Assets/Scenes/Level_04_Pasillo.unity
+    guid: 4be14ee8d3685f04aab12b586bb9c86c
+  - enabled: 1
+    path: Assets/Scenes/CutsceneSceneFinal.unity
+    guid: 8bf9b10f5f5cdd143ae48ba29cbb3442
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

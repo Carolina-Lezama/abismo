@@ -5,8 +5,15 @@ using UnityEngine.SceneManagement;
 
 public class Interactable : MonoBehaviour
 {
-    // Añadimos MostrarYRecoger al menú desplegable
-    public enum InteractionType { Mensaje, CambiarEscena, MostrarImagen, RecogerObjeto, MostrarYRecoger }
+    public enum InteractionType
+    {
+        Mensaje,
+        CambiarEscena,
+        MostrarImagen,
+        RecogerObjeto,
+        MostrarYRecoger,
+        CambiarEscenaConObjeto
+    }
 
     [Header("Configuración Principal")]
     public InteractionType type;
@@ -30,6 +37,19 @@ public class Interactable : MonoBehaviour
     public int itemAmount = 1;
     public bool destroyOnPickUp = true;
 
+    [Header("Si es Cambio de Escena con Objeto Requerido")]
+    [Tooltip("Objeto obligatorio en el inventario para cruzar (ej. Tarjeta Roja)")]
+    public ItemSO requiredItem;
+    [Tooltip("Segundo objeto opcional (ej. documento/llave extra para la escena final). Déjalo en None en otras puertas.")]
+    public ItemSO secondaryRequiredItem;
+    [Tooltip("ID opcional para registrar en GameManager si el jugador llevaba el segundo objeto al cruzar")]
+    public string secondaryCarriedFlagID = "Final_Con_Objeto_Opcional";
+    [Tooltip("Si está marcado, eliminará los objetos del inventario al abrir")]
+    public bool consumeRequiredItem = false;
+    [Tooltip("Mensaje que se mostrará debajo de la imagen del objeto si el jugador NO tiene el objeto obligatorio")]
+    [TextArea(2, 3)]
+    public string missingItemText = "Acceso denegado. Necesitas una tarjeta de seguridad.";
+
     private string collectionID;
 
     private void Awake()
@@ -40,11 +60,11 @@ public class Interactable : MonoBehaviour
     // Función que ejecuta la acción según el tipo seleccionado
     public void ExecuteAction()
     {
-        // 1. Reproducir sonido opcional si lo tiene
+        // 1. Reproducir sonido opcional de forma independiente del objeto interactuable
         ObjectInteractSound soundComp = GetComponent<ObjectInteractSound>();
-        if (soundComp != null)
+        if (soundComp != null && soundComp.soundClip != null)
         {
-            soundComp.TriggerInteractSound();
+            PlaySoundDetached(soundComp.soundClip);
         }
 
         // 2. Ejecutar la acción según el tipo configurado
@@ -54,6 +74,7 @@ public class Interactable : MonoBehaviour
         }
         else if (type == InteractionType.CambiarEscena)
         {
+            GetComponent<TutorialGuideLight>()?.DismissLight();
             GameManager.Instance.LoadNextScene(nextSceneName, targetSpawnPointID);
         }
         else if (type == InteractionType.MostrarImagen)
@@ -68,6 +89,78 @@ public class Interactable : MonoBehaviour
         {
             ProcesarRecoleccion(mostrarPanelInspeccion: true);
         }
+        else if (type == InteractionType.CambiarEscenaConObjeto)
+        {
+            ProcesarCambioEscenaConObjeto();
+        }
+    }
+
+    private void ProcesarCambioEscenaConObjeto()
+    {
+        if (requiredItem == null || InventoryManager.Instance == null)
+        {
+            Debug.LogWarning("[Interactable] Falta asignar Required Item o no existe InventoryManager.", this);
+            return;
+        }
+
+        // El objeto principal es obligatorio; el secundario es opcional si está asignado
+        bool tieneObligatorio = InventoryManager.Instance.HasItem(requiredItem);
+        bool tieneSecundario = secondaryRequiredItem != null && InventoryManager.Instance.HasItem(secondaryRequiredItem);
+
+        if (tieneObligatorio)
+        {
+            if (tieneSecundario && !string.IsNullOrEmpty(secondaryCarriedFlagID) && GameManager.Instance != null)
+            {
+                GameManager.Instance.RegisterEntity(secondaryCarriedFlagID);
+            }
+
+            if (consumeRequiredItem)
+            {
+                InventoryManager.Instance.RemoveItem(requiredItem, 1);
+
+                if (tieneSecundario)
+                {
+                    InventoryManager.Instance.RemoveItem(secondaryRequiredItem, 1);
+                }
+            }
+
+            GetComponent<TutorialGuideLight>()?.DismissLight();
+            GameManager.Instance.LoadNextScene(nextSceneName, targetSpawnPointID);
+        }
+        else
+        {
+            if (DialogueManager.Instance != null)
+            {
+                Sprite pistaSprite = itemImage != null ? itemImage : requiredItem.icon;
+                string textoAviso = !string.IsNullOrEmpty(missingItemText)
+                    ? missingItemText
+                    : $"Requiere: {requiredItem.itemName}";
+
+                if (pistaSprite != null)
+                {
+                    DialogueManager.Instance.ShowItemImage(pistaSprite, textoAviso);
+                }
+                else
+                {
+                    DialogueManager.Instance.ShowMessage(textoAviso);
+                }
+            }
+        }
+    }
+
+    private void PlaySoundDetached(AudioClip clip, float volume = 1f)
+    {
+        if (clip == null) return;
+
+        GameObject audioObj = new GameObject("TempInteractAudio");
+        AudioSource source = audioObj.AddComponent<AudioSource>();
+        source.clip = clip;
+        source.volume = volume;
+        source.spatialBlend = 0f;
+        source.Play();
+
+        DontDestroyOnLoad(audioObj);
+        Destroy(audioObj, clip.length + 0.1f);
     }
 
     private void ProcesarRecoleccion(bool mostrarPanelInspeccion)
@@ -78,6 +171,8 @@ public class Interactable : MonoBehaviour
 
             if (añadido)
             {
+                GetComponent<TutorialGuideLight>()?.DismissLight();
+
                 if (GameManager.Instance != null)
                 {
                     GameManager.Instance.RegisterCollectedItem(collectionID);
@@ -89,7 +184,6 @@ public class Interactable : MonoBehaviour
 
                     if (mostrarPanelInspeccion)
                     {
-                        // Toma la imagen/descripción del Inspector si existen; de lo contrario, usa las del ItemSO
                         Sprite spriteAVisualizar = itemImage != null ? itemImage : itemToGive.icon;
                         string descAVisualizar = !string.IsNullOrEmpty(itemDescription) ? itemDescription : itemToGive.description;
 
@@ -147,7 +241,6 @@ public class Interactable : MonoBehaviour
 
     private void Start()
     {
-        // FASE 2: Si este objeto (por su ID) ya fue recogido, se destruye al cargar la escena
         if ((type == InteractionType.RecogerObjeto || type == InteractionType.MostrarYRecoger) &&
             GameManager.Instance != null && GameManager.Instance.IsItemCollected(collectionID))
         {

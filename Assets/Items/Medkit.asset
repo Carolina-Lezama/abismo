@@ -18,3 +18,4 @@ MonoBehaviour:
   description: Usalo para curarte
   isStackable: 1
   maxStack: 5
+  healthRestoreAmount: 50

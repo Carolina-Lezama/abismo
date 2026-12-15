@@ -6,25 +6,42 @@ public class EnemyAttackHitbox : MonoBehaviour
     public int damage = 20;
 
     private bool hasHitThisSwing = false;
+    private bool hasWarnedMissingPlayer = false;
 
     private void OnEnable()
     {
-        // Reiniciar el seguro cada vez que la animación activa el golpe
         hasHitThisSwing = false;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        TryDamagePlayer(collision);
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        TryDamagePlayer(collision);
+    }
+
+    private void TryDamagePlayer(Collider2D collision)
+    {
         if (hasHitThisSwing) return;
 
-        if (collision.CompareTag("Player"))
+        Player player = collision.GetComponent<Player>();
+        if (player == null) player = collision.GetComponentInParent<Player>();
+
+        if (player == null)
         {
-            Player player = collision.GetComponent<Player>();
-            if (player != null)
+            if (collision.CompareTag("Player") && !hasWarnedMissingPlayer)
             {
-                player.TakeDamage(damage);
-                hasHitThisSwing = true;
+                Debug.LogWarning("EnemyAttackHitbox: un collider con tag 'Player' no tiene el componente Player en sí mismo ni en sus padres.", collision);
+                hasWarnedMissingPlayer = true;
             }
+
+            return;
         }
+
+        player.TakeDamage(damage);
+        hasHitThisSwing = true;
     }
 }

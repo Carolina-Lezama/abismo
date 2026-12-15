@@ -384,7 +384,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: New Text
+  m_Text: 
 --- !u!1 &2307322409122173844
 GameObject:
   m_ObjectHideFlags: 0
@@ -555,7 +555,6 @@ GameObject:
   - component: {fileID: 1568308418853013677}
   - component: {fileID: 1608536576990029859}
   - component: {fileID: 360054562191897573}
-  - component: {fileID: 8412353735181989410}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -651,25 +650,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &8412353735181989410
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2796578667690885837}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9eb94784546e2354386e784df2f48f2d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
-  promptObject: {fileID: 3687567149298591891}
-  promptText: {fileID: 6151548919686851391}
-  dialoguePanel: {fileID: 5521844840887398180}
-  dialogueText: {fileID: 25243162386431558}
-  imageDisplayPanel: {fileID: 7020941008015060626}
-  itemDescriptionText: {fileID: 757745311332504300}
-  itemIconImage: {fileID: 7515206842935210850}
 --- !u!1 &2808952343154198117
 GameObject:
   m_ObjectHideFlags: 0
@@ -702,10 +682,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4491597254933834917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 300, y: 0}
-  m_SizeDelta: {x: -600, y: 200}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 7.7805786, y: 150.64291}
+  m_SizeDelta: {x: 1320, y: 200}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &5465427696575817912
 CanvasRenderer:
@@ -742,13 +722,13 @@ MonoBehaviour:
     m_BestFit: 0
     m_MinSize: 0
     m_MaxSize: 80
-    m_Alignment: 0
+    m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Una tarjeta de acceso da\xF1ada. Pertenece al nivel B-3."
+  m_Text: 
 --- !u!1 &3367434482283191658
 GameObject:
   m_ObjectHideFlags: 0
@@ -783,7 +763,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -5.5793457, y: 62.7679}
   m_SizeDelta: {x: 400, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3313732768804628989
@@ -1468,7 +1448,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4491597254933834917
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2063,7 +2043,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -50.194016, y: 142.05852}
+  m_AnchoredPosition: {x: -50.194016, y: 150.0585}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8557533672667699578

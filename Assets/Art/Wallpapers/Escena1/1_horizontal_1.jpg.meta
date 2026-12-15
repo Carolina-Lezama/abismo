@@ -120,7 +120,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 717
+        width: 821
         height: 225
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -132,28 +132,6 @@ TextureImporter:
       bones: []
       spriteID: 083e11d35605e9630800000000000000
       internalID: 3935671520114893696
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 1_horizontal_1_1
-      rect:
-        serializedVersion: 2
-        x: 717
-        y: 0
-        width: 114
-        height: 225
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 63d38e44a3e4e904b990b422801cefd4
-      internalID: 1976847083
       vertices: []
       indices: 
       edges: []

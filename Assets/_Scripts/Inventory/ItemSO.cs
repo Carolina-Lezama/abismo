@@ -24,5 +24,10 @@ public class ItemSO : ScriptableObject
     public int maxStack = 1;
 
     [Tooltip("Si es falso, el botón de USAR se ocultará (Ej: Linterna, Llaves)")]
-    public bool isConsumable = true; // Por defecto es true para botiquines, baterías, etc.
+    public bool isConsumable = true;
+
+    [Header("Efecto de uso")]
+    [Tooltip("Cantidad de salud que restaura al jugador")]
+    [Min(0)]
+    public int healthRestoreAmount;
 }

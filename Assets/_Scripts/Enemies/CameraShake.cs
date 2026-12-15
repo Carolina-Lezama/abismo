@@ -1,13 +1,13 @@
 using UnityEngine;
+using Unity.Cinemachine;
 
-[DefaultExecutionOrder(100)]
 public class CameraShake : MonoBehaviour
 {
     public static CameraShake Instance;
 
+    private CinemachineBasicMultiChannelPerlin perlinNoise;
     private float shakeTimer = 0f;
-    private float shakeIntensity = 0f;
-    private Vector3 lastOffset = Vector3.zero;
+    private float initialIntensity = 0f;
 
     private void Awake()
     {
@@ -18,34 +18,39 @@ public class CameraShake : MonoBehaviour
         else if (Instance != this)
         {
             Destroy(this);
+            return;
+        }
+
+        // Buscar el módulo de ruido en la CinemachineCamera de la escena
+        perlinNoise = FindFirstObjectByType<CinemachineBasicMultiChannelPerlin>();
+        if (perlinNoise != null)
+        {
+            perlinNoise.AmplitudeGain = 0f;
         }
     }
 
-    /// <summary>
-    /// Activa una vibración temporal en la cámara.
-    /// </summary>
     public void Shake(float intensity, float duration)
     {
-        // Si ya hay una vibración más fuerte activa, conservar la mayor
-        if (shakeTimer > 0f && intensity < shakeIntensity) return;
+        if (perlinNoise == null) return;
+        if (shakeTimer > 0f && intensity < initialIntensity) return;
 
-        shakeIntensity = intensity;
+        // Multiplicamos por 4 para adaptar las intensidades (ej. 0.35 -> 1.4 de amplitud)
+        initialIntensity = intensity * 4f;
         shakeTimer = duration;
+        perlinNoise.AmplitudeGain = initialIntensity;
     }
 
-    private void LateUpdate()
+    private void Update()
     {
-        // Limpiar el desplazamiento del frame anterior
-        transform.position -= lastOffset;
-        lastOffset = Vector3.zero;
+        if (perlinNoise == null) return;
 
         if (shakeTimer > 0f)
         {
             shakeTimer -= Time.deltaTime;
-
-            Vector2 randomCircle = Random.insideUnitCircle * shakeIntensity;
-            lastOffset = new Vector3(randomCircle.x, randomCircle.y, 0f);
-            transform.position += lastOffset;
+            if (shakeTimer <= 0f)
+            {
+                perlinNoise.AmplitudeGain = 0f;
+            }
         }
     }
 }

@@ -1,3 +1,6 @@
-nuevos errores o cambios: ya no existe la muerte por caida, al menos no aqui, entonces ya no puedo probar el spawn
+1. En qué capa (Layer) poner el Casillero y tus demás objetosObjeto en tu EscenaCapa (Layer)MotivoCasillero (HidingSpot)Triggers o DefaultEn la matriz que configuraste, SafeZone repele físicamente a los enemigos. Si pones el casillero en Triggers (o Default), el jugador entra en su rectángulo sin empujar a los enemigos de forma rara. Habitaciones / Pasillos Seguros (SafeZone)SafeZoneEstá diseñada exclusivamente para áreas amplias donde los enemigos no pueden entrar y pierden el agro.Ítems, Botiquines, Objetos a Investigar y CompuertasTriggers o DefaultEn tu matriz de colisiones, Player interactúa correctamente con ambas capas. Bordes del mapa, Paredes y Muebles sólidosEnvironmentEs la capa que usan los sensores (Solid Obstacle Layer) de los enemigos para rodear obstáculos sin atascarse. Cajas o Barricadas rompiblesDestructiblePermite que el Titán las rompa durante su ataque sísmico.
 
-Fase 5: Interfaz de Supervivencia (HUD) (T03 & T04)Justificación: El jugador debe conocer sus límites de Salud y Batería sin que la pantalla se sature.Canvas UI: Crear un Canvas en modo "Screen Space - Overlay".Diseño (T03): Importar tus sprites de barras minimalistas. Usar componentes Image en Unity con el tipo de imagen ajustado a "Filled".Lógica (T04): Crear un script PlayerStats adherido a "personaje_0". Este script controlará los valores de Vida (restada por daño) y Energía (restada por el Dash). Usará eventos o referencias directas para modificar el fillAmount de las imágenes UI.
+
+
+
+

@@ -236,10 +236,34 @@ public class InventoryUI : MonoBehaviour
     private void UseSelectedItem()
     {
         if (selectedItem == null) return;
+        if (!selectedItem.isConsumable) return;
 
-        Debug.Log($"[InventoryUI] Usando ítem: {selectedItem.itemName}");
+        if (selectedItem.healthRestoreAmount <= 0)
+        {
+            Debug.LogWarning($"[InventoryUI] El ítem no tiene un efecto de uso configurado: {selectedItem.itemName}");
+            return;
+        }
 
-        InventoryManager.Instance.RemoveItem(selectedItem, 1);
+        if (InventoryManager.Instance == null || !InventoryManager.Instance.HasItem(selectedItem))
+        {
+            ClearDetails();
+            return;
+        }
+
+        Player player = FindAnyObjectByType<Player>();
+        if (player == null)
+        {
+            Debug.LogWarning("[InventoryUI] No se encontró al jugador para aplicar el efecto del ítem.");
+            return;
+        }
+
+        if (!player.Heal(selectedItem.healthRestoreAmount)) return;
+
+        if (!InventoryManager.Instance.RemoveItem(selectedItem, 1))
+        {
+            Debug.LogError($"[InventoryUI] No se pudo consumir el ítem después de usarlo: {selectedItem.itemName}");
+            return;
+        }
 
         if (!InventoryManager.Instance.HasItem(selectedItem))
         {

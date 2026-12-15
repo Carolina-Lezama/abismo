@@ -8,6 +8,7 @@ public class TitanSeismicZone : MonoBehaviour
     public float repelSpeed = 9.0f;
 
     private bool hasDamagedThisSlam = false;
+    private bool hasWarnedMissingPlayer = false;
 
     private void OnEnable()
     {
@@ -26,23 +27,29 @@ public class TitanSeismicZone : MonoBehaviour
 
     private void ApplySeismicEffect(Collider2D collision)
     {
-        if (!collision.CompareTag("Player")) return;
+        Player player = collision.GetComponent<Player>();
+        if (player == null) player = collision.GetComponentInParent<Player>();
 
-        // 1. Aplicar daño una única vez por cada ataque sísmico
-        if (!hasDamagedThisSlam)
+        if (player == null)
         {
-            Player player = collision.GetComponent<Player>();
-            if (player != null)
+            if (collision.CompareTag("Player") && !hasWarnedMissingPlayer)
             {
-                player.TakeDamage(slamDamage);
-                hasDamagedThisSlam = true;
+                Debug.LogWarning("TitanSeismicZone: un collider con tag 'Player' no tiene el componente Player en sí mismo ni en sus padres.", collision);
+                hasWarnedMissingPlayer = true;
             }
+
+            return;
         }
 
-        // 2. Empujar radialmente al jugador fuera del área mientras dure el ataque
-        Vector2 pushDirection = ((Vector2)collision.transform.position - (Vector2)transform.position).normalized;
+        if (!hasDamagedThisSlam)
+        {
+            player.TakeDamage(slamDamage);
+            hasDamagedThisSlam = true;
+        }
+
+        Vector2 pushDirection = ((Vector2)player.transform.position - (Vector2)transform.position).normalized;
         if (pushDirection == Vector2.zero) pushDirection = Vector2.right;
 
-        collision.transform.position += (Vector3)(pushDirection * repelSpeed * Time.deltaTime);
+        player.transform.position += (Vector3)(pushDirection * repelSpeed * Time.deltaTime);
     }
 }

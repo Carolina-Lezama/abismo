@@ -28,6 +28,8 @@ public class GameManager : MonoBehaviour
     public HashSet<string> defeatedEnemyIDs = new HashSet<string>();
 
     public HashSet<string> collectedItemsIDs = new HashSet<string>();
+    private HashSet<string> registeredEntityIDs = new HashSet<string>();
+
     private void Awake()
     {
         if (Instance == null)
@@ -168,7 +170,23 @@ public class GameManager : MonoBehaviour
         return !string.IsNullOrWhiteSpace(itemID) && collectedItemsIDs.Contains(itemID);
     }
 
-/// <summary>
+    public void RegisterEntity(string entityID)
+    {
+        if (string.IsNullOrWhiteSpace(entityID))
+        {
+            Debug.LogWarning("[GameManager] No se puede registrar una entidad sin ID.");
+            return;
+        }
+
+        registeredEntityIDs.Add(entityID);
+    }
+
+    public bool IsEntityRegistered(string entityID)
+    {
+        return !string.IsNullOrWhiteSpace(entityID) && registeredEntityIDs.Contains(entityID);
+    }
+
+    /// <summary>
     /// Registra el ID único de un enemigo derrotado para que no reaparezca al cambiar de escena.
     /// </summary>
     public void RegisterDefeatedEnemy(string enemyID)
@@ -185,6 +203,56 @@ public class GameManager : MonoBehaviour
     public bool IsEnemyDefeated(string enemyID)
     {
         return !string.IsNullOrEmpty(enemyID) && defeatedEnemyIDs.Contains(enemyID);
+    }
+
+    private struct SavedEnemyRecord
+    {
+        public Vector3 position;
+        public float timestamp;
+    }
+
+    private Dictionary<string, SavedEnemyRecord> enemyRecords = new Dictionary<string, SavedEnemyRecord>();
+
+    /// <summary>
+    /// Guarda la última posición y el tiempo exacto en que el jugador salió de la escena.
+    /// </summary>
+    public void SaveEnemyState(string id, Vector3 position)
+    {
+        if (string.IsNullOrEmpty(id)) return;
+
+        enemyRecords[id] = new SavedEnemyRecord
+        {
+            position = position,
+            timestamp = Time.time
+        };
+    }
+
+    /// <summary>
+    /// Recupera la posición guardada y calcula cuántos segundos pasaron desde que el jugador se fue.
+    /// </summary>
+    public bool TryGetEnemyState(string id, out Vector3 savedPosition, out float elapsedSeconds)
+    {
+        if (!string.IsNullOrEmpty(id) && enemyRecords.TryGetValue(id, out SavedEnemyRecord record))
+        {
+            savedPosition = record.position;
+            elapsedSeconds = Mathf.Max(0f, Time.time - record.timestamp);
+            return true;
+        }
+
+        savedPosition = Vector3.zero;
+        elapsedSeconds = 0f;
+        return false;
+    }
+
+    /// <summary>
+    /// Elimina el estado guardado si el enemigo muere definitivamente.
+    /// </summary>
+    public void RemoveEnemyState(string id)
+    {
+        if (!string.IsNullOrEmpty(id) && enemyRecords.ContainsKey(id))
+        {
+            enemyRecords.Remove(id);
+        }
     }
 
 }

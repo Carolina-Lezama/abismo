@@ -26,6 +26,10 @@ public class Player : MonoBehaviour
     public float staminaRegenRate = 15f; // Estamina regenerada por segundo
     public float regenDelay = 0.8f;      // Espera antes de empezar a regenerar
 
+    [Tooltip("Si está activo, el jugador puede correr sin gastar ni agotar estamina")]
+    public bool infiniteStamina = false;
+
+
     private float regenTimer;
     private bool isRunning;
 
@@ -43,12 +47,22 @@ public class Player : MonoBehaviour
     private Interactable currentInteractable;
     private FlashlightAim flashlightAim;
 
+
+    private bool isHidingInLocker = false;
+    private SpriteRenderer playerSpriteRenderer;
+    private Collider2D playerCollider;
+
+
     void Start()
     {
         rb2D = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         footstepAudio = GetComponent<AudioSource>();
         flashlightAim = GetComponent<FlashlightAim>();
+        playerSpriteRenderer = GetComponent<SpriteRenderer>();
+        playerCollider = GetComponent<Collider2D>();
+        isHidingInLocker = false;
+        EnemyBase.isPlayerHidden = false;
 
         // Cargar estadísticas y posición desde GameManager
         if (GameManager.Instance != null)
@@ -66,7 +80,7 @@ public class Player : MonoBehaviour
         OnEnergyChanged?.Invoke(currentEnergy / maxEnergy);
     }
 
-void Update()
+    void Update()
     {
         // Detectar caída al vacío
         if (transform.position.y < -15f)
@@ -74,10 +88,26 @@ void Update()
             Die();
         }
 
+        bool isFlashlightActive = flashlightAim != null &&
+                                 flashlightAim.flashlightLightObject != null &&
+                                 flashlightAim.flashlightLightObject.activeInHierarchy;
+
+        if (anim != null)
+        {
+            anim.SetBool("isFlashlightOn", isFlashlightActive);
+        }
+
         // --- BLOQUEO DE ACCIÓN Y UI ---
         if (IsUIBlockingPlayer())
         {
             StopMovementAndAudio();
+            return;
+        }
+
+        if (isHidingInLocker)
+        {
+            StopMovementAndAudio();
+            HandleStaminaRegeneration();
             return;
         }
 
@@ -93,7 +123,18 @@ void Update()
         isMovingBackwards = isMoving && (moveInput.x * currentFacing < -0.1f);
 
         // Lógica de Correr y Estamina
-        if (wantsToRun && isMoving && currentEnergy > 0f)
+        if (infiniteStamina)
+        {
+            // Mantener la barra llena y permitir correr sin gastar energía
+            if (currentEnergy < maxEnergy)
+            {
+                currentEnergy = maxEnergy;
+                OnEnergyChanged?.Invoke(1f);
+            }
+
+            isRunning = wantsToRun && isMoving;
+        }
+        else if (wantsToRun && isMoving && currentEnergy > 0f)
         {
             isRunning = true;
             currentEnergy -= staminaDrainRate * Time.deltaTime;
@@ -110,21 +151,7 @@ void Update()
         else
         {
             isRunning = false;
-            if (currentEnergy < maxEnergy)
-            {
-                if (regenTimer > 0f) regenTimer -= Time.deltaTime;
-                else
-                {
-                    currentEnergy += staminaRegenRate * Time.deltaTime;
-                    currentEnergy = Mathf.Min(currentEnergy, maxEnergy);
-                    OnEnergyChanged?.Invoke(currentEnergy / maxEnergy);
-
-                    if (GameManager.Instance != null)
-                    {
-                        GameManager.Instance.SavePlayerStats(currentHealth, currentEnergy);
-                    }
-                }
-            }
+            HandleStaminaRegeneration();
         }
 
         // Control del sonido de pasos
@@ -143,10 +170,6 @@ void Update()
         }
 
         // Orientación con linterna activa/inactiva
-        bool isFlashlightActive = flashlightAim != null && 
-                                 flashlightAim.flashlightLightObject != null && 
-                                 flashlightAim.flashlightLightObject.activeInHierarchy;
-
         if (!isFlashlightActive && moveInput.x != 0)
         {
             facingDirection = (int)Mathf.Sign(moveInput.x);
@@ -159,7 +182,7 @@ void Update()
 
     private void FixedUpdate()
     {
-        if (IsUIBlockingPlayer())
+        if (IsUIBlockingPlayer() || isHidingInLocker)
         {
             rb2D.linearVelocity = Vector2.zero;
             return;
@@ -179,6 +202,26 @@ void Update()
         bool inventoryBlocking = InventoryUI.Instance != null && InventoryUI.Instance.IsInventoryOpen();
 
         return dialogueBlocking || inventoryBlocking;
+    }
+
+    private void HandleStaminaRegeneration()
+    {
+        if (currentEnergy >= maxEnergy) return;
+
+        if (regenTimer > 0f)
+        {
+            regenTimer -= Time.deltaTime;
+            return;
+        }
+
+        currentEnergy += staminaRegenRate * Time.deltaTime;
+        currentEnergy = Mathf.Min(currentEnergy, maxEnergy);
+        OnEnergyChanged?.Invoke(currentEnergy / maxEnergy);
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.SavePlayerStats(currentHealth, currentEnergy);
+        }
     }
 
     private void StopMovementAndAudio()
@@ -291,9 +334,63 @@ void Update()
         if (currentHealth <= 0) Die();
     }
 
+    public bool Heal(int amount)
+    {
+        if (amount <= 0 || maxHealth <= 0 || currentHealth >= maxHealth) return false;
+
+        int healedHealth = Mathf.Min(currentHealth + amount, maxHealth);
+        if (healedHealth == currentHealth) return false;
+
+        currentHealth = healedHealth;
+        OnHealthChanged?.Invoke((float)currentHealth / maxHealth);
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.SavePlayerStats(currentHealth, currentEnergy);
+        }
+
+        return true;
+    }
+
     private void Die()
     {
+        EnemyBase.isPlayerHidden = false;
         GameManager.Instance.RespawnPlayer(this.gameObject);
+    }
+
+    /// <summary>
+    /// Oculta o muestra al jugador al entrar o salir de un casillero (HidingSpot).
+    /// </summary>
+    public void SetHiddenState(bool hidden, Vector3 targetPosition)
+    {
+        isHidingInLocker = hidden;
+        EnemyBase.isPlayerHidden = hidden;
+        transform.position = targetPosition;
+
+        if (hidden)
+        {
+            StopMovementAndAudio();
+        }
+
+        if (playerSpriteRenderer != null)
+        {
+            playerSpriteRenderer.enabled = !hidden;
+        }
+
+        if (playerCollider != null)
+        {
+            playerCollider.enabled = !hidden;
+        }
+
+        if (hidden && FlashlightController.Instance != null && FlashlightController.Instance.isOn)
+        {
+            FlashlightController.Instance.ToggleFlashlight();
+        }
+    }
+
+    public bool IsHidingInLocker()
+    {
+        return isHidingInLocker;
     }
 
     public void ResetStats()
@@ -341,6 +438,16 @@ void Update()
                     DialogueManager.Instance.HidePrompt();
                 }
             }
+        }
+    }
+
+    public void SetInfiniteStamina(bool enabled)
+    {
+        infiniteStamina = enabled;
+        if (enabled)
+        {
+            currentEnergy = maxEnergy;
+            OnEnergyChanged?.Invoke(1f);
         }
     }
 }

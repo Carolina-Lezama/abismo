@@ -39,6 +39,7 @@ public class RadioactiveInfectedAI : EnemyBase
     private InfectedState currentState = InfectedState.Wander;
     private Vector2 wanderTarget;
     private float stateTimer = 0f;
+    private float walkTimeoutTimer = 0f;
     private AudioSource audioSource;
 
     private void Reset()
@@ -66,6 +67,12 @@ public class RadioactiveInfectedAI : EnemyBase
         }
 
         PickNewWanderPoint();
+
+        if (relentlessChaseMode)
+        {
+            rushSpeed = relentlessChaseSpeed;
+            StartDesperateRush();
+        }
     }
 
     protected override void UpdateAI()
@@ -103,13 +110,15 @@ public class RadioactiveInfectedAI : EnemyBase
 
         // 2. Caminar hacia el punto de divagación o esperar
         float distanceToTarget = Vector2.Distance(transform.position, wanderTarget);
+        walkTimeoutTimer -= Time.deltaTime;
 
-        if (distanceToTarget > 0.25f)
+        if (distanceToTarget > 0.35f && walkTimeoutTimer > 0f)
         {
-            Vector2 direction = (wanderTarget - (Vector2)transform.position).normalized;
+            Vector2 rawDirection = (wanderTarget - (Vector2)transform.position).normalized;
+            Vector2 direction = GetAvoidanceDirection(rawDirection);
             rb2D.linearVelocity = direction * walkSpeed;
 
-            FlipTowards(wanderTarget.x);
+            FlipTowards(transform.position.x + direction.x);
             UpdateAnimatorMovement(rb2D.linearVelocity.sqrMagnitude, 1f);
         }
         else
@@ -156,8 +165,10 @@ public class RadioactiveInfectedAI : EnemyBase
         }
 
         // 3. Correr violentamente hacia el jugador
-        Vector2 direction = ((Vector2)playerTransform.position - (Vector2)transform.position).normalized;
-        rb2D.linearVelocity = direction * rushSpeed;
+        float activeRushSpeed = relentlessChaseMode ? relentlessChaseSpeed : rushSpeed;
+        Vector2 rawDirection = ((Vector2)playerTransform.position - (Vector2)transform.position).normalized;
+        Vector2 direction = GetAvoidanceDirection(rawDirection);
+        rb2D.linearVelocity = direction * activeRushSpeed;
 
         FlipTowards(playerTransform.position.x);
         UpdateAnimatorMovement(rb2D.linearVelocity.sqrMagnitude, rushAnimMultiplier);
@@ -237,9 +248,9 @@ public class RadioactiveInfectedAI : EnemyBase
 
     private void PickNewWanderPoint()
     {
-        Vector2 randomOffset = Random.insideUnitCircle * wanderRadius;
-        wanderTarget = (Vector2)transform.position + randomOffset;
+        wanderTarget = PickSafeHorizontalWanderPoint(wanderRadius, 1.0f);
         stateTimer = wanderWaitTime;
+        walkTimeoutTimer = 4.0f;
     }
 
     private void UpdateAnimatorMovement(float speedSqr, float animMultiplier)

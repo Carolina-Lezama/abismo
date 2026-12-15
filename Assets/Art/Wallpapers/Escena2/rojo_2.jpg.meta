@@ -118,12 +118,12 @@ TextureImporter:
       name: rojo_2_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 21
         y: 0
-        width: 1627
+        width: 1589
         height: 454
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3c8251527adf9c742a7bc3d3bf03c3ee
     internalID: 0
     vertices: []
     indices: 

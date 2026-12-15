@@ -18,3 +18,4 @@ MonoBehaviour:
   description: Restaura la carga de la linterna.
   isStackable: 1
   maxStack: 5
+  isConsumable: 0
